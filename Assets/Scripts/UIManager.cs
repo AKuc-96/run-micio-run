@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
@@ -15,6 +16,9 @@ public class UIManager : MonoBehaviour
     [Header("Gameplay Stats UI")]
     [SerializeField] private TextMeshProUGUI livesUI;
     [SerializeField] private TextMeshProUGUI bonusesUI;
+
+    [SerializeField] private Slider slider; 
+    [SerializeField] private LevelManager levelManager;
 
     private GameManager gm; 
     private HealthSystem hs;
@@ -35,13 +39,9 @@ public class UIManager : MonoBehaviour
     private void Start()
     {
         gm = GameManager.Instance;
-        // if (gm != null)
-        // {
-            //gm.onGameOver += ActivateGameOverUI;    
-        // }
-        gm = GameManager.Instance;
 
         hs = HealthSystem.Instance;
+
         if (hs != null)
         {
             UpdateLivesUI(hs.CurrentLives);
@@ -57,23 +57,13 @@ public class UIManager : MonoBehaviour
 
     private void Update()
     {
-        // Пока идет игра, обновляем плашку с очками
         if (gm != null && gm.isPlaying)
         {
             UpdateScoreUI(gm.PrettyScore());
         }
-        
-        // Пока идет игра, обновляем плашку с очками
-        if (gm != null && gm.isPlaying)
-        {
-            UpdateScoreUI(gm.PrettyScore());
-        }
-    }
 
-    // private void OnDestroy()
-    // {
-        
-    // }
+        slider.value = Time.deltaTime / levelManager.levelDuration;
+    }
     
     public void PlayButtonHandler()
     {

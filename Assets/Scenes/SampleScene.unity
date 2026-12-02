@@ -511,6 +511,8 @@ MonoBehaviour:
   gameOverHighscoreUI: {fileID: 1690577312}
   livesUI: {fileID: 379267689}
   bonusesUI: {fileID: 1384225602}
+  slider: {fileID: 1707301425}
+  levelManager: {fileID: 1188521534}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -3159,8 +3161,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.25}
   m_AnchorMax: {x: 1, y: 0.75}
-  m_AnchoredPosition: {x: -5, y: 0}
-  m_SizeDelta: {x: -20, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1707301423
 GameObject:
@@ -3198,8 +3200,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 247}
-  m_SizeDelta: {x: 1000, y: 100}
+  m_AnchoredPosition: {x: 4.315, y: 244.534}
+  m_SizeDelta: {x: 1008.63, y: 95.069}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1707301425
 MonoBehaviour:
@@ -3287,8 +3289,8 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 10, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
 --- !u!114 &1872769647
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3302,7 +3304,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.4895674, b: 0, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
