@@ -17,8 +17,24 @@ public class LevelManager : MonoBehaviour
     public static event Action<PhaseConfig> OnPhaseChanged; 
     public static event Action<float> OnTimerUpdated; 
 
-    private float _timePassed = 0f;
+    private float _timePassed = 0f; 
+
+    private float _timeAfterStartLevel = 0f; 
+
+    public float TimeAfterStartLevel => _timeAfterStartLevel;
+
     private bool _isPhaseActive = false; 
+
+    public float levelDuration;
+
+    public void SumOfPhaseDurations()
+    {
+        foreach (PhaseConfig currentPhase in levelPhases)
+        {
+            levelDuration += currentPhase.PhaseDuration;
+        }
+        Debug.Log($"[LevelManager] Длительность всего уровня - {levelDuration} секунд");
+    }
 
     private void OnEnable()
     {
@@ -42,6 +58,8 @@ public class LevelManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        SumOfPhaseDurations();
     }
 
     private void Update()
@@ -50,6 +68,7 @@ public class LevelManager : MonoBehaviour
             return;
         
         _timePassed += Time.deltaTime;
+        _timeAfterStartLevel += Time.deltaTime;
         if (_timePassed >= levelPhases[currentPhaseIndex].PhaseDuration)
         {
             AdvanceToNextPhase();
@@ -71,10 +90,12 @@ public class LevelManager : MonoBehaviour
             Debug.LogError("[LevelManager] Массив levelPhases пуст!");
         }
     }
+    
 
     public void StopLevel()
     {
-        _isPhaseActive = false;
+        _isPhaseActive = false; 
+        _timeAfterStartLevel = 0f;
     }
 
     private void SetPhase(int index)
@@ -114,6 +135,7 @@ public class LevelManager : MonoBehaviour
             Debug.Log("[LevelManager] Все фазы пройдены! Победа!");
         }
     }
+
 
     private IEnumerator WaitAndSetPhase(int nextPhaseIndex)
     {
