@@ -18,7 +18,8 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI bonusesUI;
 
     [SerializeField] private Slider slider; 
-    [SerializeField] private LevelManager levelManager;
+    [SerializeField] private LevelManager levelManager; 
+    
 
     private GameManager gm; 
     private HealthSystem hs;
@@ -62,7 +63,7 @@ public class UIManager : MonoBehaviour
             UpdateScoreUI(gm.PrettyScore());
         }
 
-        slider.value = Time.deltaTime / levelManager.levelDuration;
+        slider.value = levelManager.TimeAfterStartLevel / levelManager.levelDuration;
     }
     
     public void PlayButtonHandler()
