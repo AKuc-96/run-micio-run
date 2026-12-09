@@ -119,27 +119,12 @@ public class LevelManager : MonoBehaviour
         if (nextIndex < levelPhases.Length)
         {
             _timePassed = 0f;
-
-            if (levelPhases[currentPhaseIndex].IsBossPhase)
-            {
-                StartCoroutine(WaitAndSetPhase(nextIndex));
-            }
-            else
-            {
-                SetPhase(nextIndex); 
-            }
+            SetPhase(nextIndex);
         }
         else
         {
             StopLevel();
             Debug.Log("[LevelManager] Все фазы пройдены! Победа!");
         }
-    }
-
-
-    private IEnumerator WaitAndSetPhase(int nextPhaseIndex)
-    {
-        yield return new WaitForSeconds(3f);
-        SetPhase(nextPhaseIndex); 
     }
 }
