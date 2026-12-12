@@ -7,7 +7,8 @@ public class UIManager : MonoBehaviour
     [Header("Main UI Elements")]
     [SerializeField] private TextMeshProUGUI scoreUI;
     [SerializeField] private GameObject startMenuUI;
-    [SerializeField] private GameObject gameOverUI;
+    [SerializeField] private GameObject gameOverUI; 
+    [SerializeField] private GameObject progressBarUI;
 
     [Header("Game Over UI")]
     [SerializeField] private TextMeshProUGUI gameOverScoreUI;
@@ -54,6 +55,8 @@ public class UIManager : MonoBehaviour
             UpdateLivesUI(hs.CurrentLives);
             UpdateBonusesUI(hs.BonusCoins);
         }
+
+        progressBarUI.SetActive(false);
     }
 
     private void Update()
@@ -74,7 +77,8 @@ public class UIManager : MonoBehaviour
     public void ActivateGameOverUI()
     {
         gameOverUI.SetActive(true);
-
+        progressBarUI.SetActive(false);
+        
         gameOverScoreUI.text = "Score: " + gm.PrettyScore();
         gameOverHighscoreUI.text = "Highscore: " + gm.PrettyHighscore();
     }
