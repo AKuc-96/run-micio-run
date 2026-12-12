@@ -95,7 +95,7 @@ public class UIManager : MonoBehaviour
     {
         if (livesUI != null)
         {
-            livesUI.text = "Lives: " + currentLives;
+            livesUI.text = "x" + currentLives;
         }
     } 
 
@@ -103,7 +103,7 @@ public class UIManager : MonoBehaviour
     {
         if (bonusesUI != null)
         {
-            bonusesUI.text = "Bonuses: " + bonusCoins;
+            bonusesUI.text = "x" + bonusCoins;
         }
     }
 }
