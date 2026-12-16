@@ -12,9 +12,8 @@ public class ExtraLife : MovableObject
             if (player != null)
             {
                 player.AddLife(livesToGive);
+                Destroy(gameObject);
             }
-
-            Destroy(gameObject);
         }
     }
 }

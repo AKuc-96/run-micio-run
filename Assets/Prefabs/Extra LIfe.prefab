@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4040419358495327043}
   - component: {fileID: 1031841872511636485}
   - component: {fileID: 1021946486553702588}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: Extra LIfe
   m_TagString: Extra Life
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
@@ -108,7 +108,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -134,9 +134,9 @@ GameObject:
   m_Component:
   - component: {fileID: 3464440772531804165}
   - component: {fileID: 3155155517371652317}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: Projectile
-  m_TagString: Untagged
+  m_TagString: Extra Life
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
