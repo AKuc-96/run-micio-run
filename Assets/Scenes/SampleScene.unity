@@ -783,6 +783,7 @@ MonoBehaviour:
   startMenuUI: {fileID: 1465282498}
   gameOverUI: {fileID: 1020172939}
   progressBarUI: {fileID: 1707301423}
+  victoryUI: {fileID: 862902407}
   gameOverScoreUI: {fileID: 1217804001}
   gameOverHighscoreUI: {fileID: 1690577312}
   livesUI: {fileID: 379267689}

@@ -25,7 +25,8 @@ public class LevelManager : MonoBehaviour
 
     private bool _isPhaseActive = false; 
 
-    public float levelDuration;
+    public float levelDuration; 
+    private GameManager gm; 
 
     public void SumOfPhaseDurations()
     {
@@ -33,19 +34,20 @@ public class LevelManager : MonoBehaviour
         {
             levelDuration += currentPhase.PhaseDuration;
         }
-        Debug.Log($"[LevelManager] Длительность всего уровня - {levelDuration} секунд");
     }
 
     private void OnEnable()
     {
         GameManager.onPlay += StartLevel;
         GameManager.onGameOver += StopLevel;
+        GameManager.onVictory += StopLevel;
     } 
 
     private void OnDisable()
     {
         GameManager.onPlay -= StartLevel;
         GameManager.onGameOver -= StopLevel;
+        GameManager.onVictory -= StopLevel;
     }
 
     private void Awake()
@@ -60,6 +62,11 @@ public class LevelManager : MonoBehaviour
         }
 
         SumOfPhaseDurations();
+    }
+
+    private void Start()
+    {
+        gm = GameManager.Instance;
     }
 
     private void Update()
@@ -95,7 +102,12 @@ public class LevelManager : MonoBehaviour
     public void StopLevel()
     {
         _isPhaseActive = false; 
-        _timeAfterStartLevel = 0f;
+        _timeAfterStartLevel = 0f; 
+
+        // if (currentPhaseIndex == 6)
+        // {
+        //     gm.Victory();
+        // }
     }
 
     private void SetPhase(int index)
@@ -123,7 +135,8 @@ public class LevelManager : MonoBehaviour
         }
         else
         {
-            StopLevel();
+            StopLevel(); 
+            gm.Victory();
             Debug.Log("[LevelManager] Все фазы пройдены! Победа!");
         }
     }

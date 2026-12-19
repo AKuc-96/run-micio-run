@@ -34,7 +34,8 @@ public class GameManager : MonoBehaviour
     public bool isPlaying = false; 
 
     public static event Action onPlay;
-    public static event Action onGameOver;
+    public static event Action onGameOver; 
+    public static event Action onVictory;
 
     private void Start()
     {
@@ -60,7 +61,7 @@ public class GameManager : MonoBehaviour
     private void Update()
     {
         if (isPlaying)
-            currentScore += Time.deltaTime;
+            currentScore += Time.deltaTime; 
     }
 
     public void StartGame()
@@ -96,6 +97,20 @@ public class GameManager : MonoBehaviour
         
         isPlaying = false;
         onGameOver.Invoke();
+    }
+
+    public void Victory()
+    {
+        if (data != null)
+        {
+            data.highscore = currentScore;
+
+            string saveString = JsonUtility.ToJson(data);
+            SaveSystem.Save("save", saveString);
+        }
+
+        isPlaying = false; 
+        onVictory.Invoke();
     }
 
     public string PrettyScore ()

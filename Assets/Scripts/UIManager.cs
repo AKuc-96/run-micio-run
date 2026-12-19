@@ -9,6 +9,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject startMenuUI;
     [SerializeField] private GameObject gameOverUI; 
     [SerializeField] private GameObject progressBarUI;
+    [SerializeField] private GameObject victoryUI;
 
     [Header("Game Over UI")]
     [SerializeField] private TextMeshProUGUI gameOverScoreUI;
@@ -27,7 +28,8 @@ public class UIManager : MonoBehaviour
 
     private void OnEnable()
     {
-        GameManager.onGameOver += ActivateGameOverUI;
+        GameManager.onGameOver += ActivateGameOverUI; 
+        GameManager.onVictory += ActivateVictoryUI;
         HealthSystem.onHealthChanged += UpdateLivesUI; 
         HealthSystem.onAddBonuses += UpdateBonusesUI;
     }
@@ -35,6 +37,7 @@ public class UIManager : MonoBehaviour
     private void OnDisable()
     {
         GameManager.onGameOver -= ActivateGameOverUI; 
+        GameManager.onVictory -= ActivateVictoryUI;
         HealthSystem.onHealthChanged -= UpdateLivesUI;
         HealthSystem.onAddBonuses -= UpdateBonusesUI;
     }
@@ -81,6 +84,12 @@ public class UIManager : MonoBehaviour
         
         gameOverScoreUI.text = "Score: " + gm.PrettyScore();
         gameOverHighscoreUI.text = "Highscore: " + gm.PrettyHighscore();
+    }
+
+    public void ActivateVictoryUI()
+    {
+        victoryUI.SetActive(true);
+        progressBarUI.SetActive(false);
     }
 
     public void UpdateScoreUI (string scoreText)
