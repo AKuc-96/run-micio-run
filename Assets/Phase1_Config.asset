@@ -21,6 +21,6 @@ MonoBehaviour:
   isBossPhase: 0
   phaseDuration: 60
   obstacleSpeed: 3
-  canSpawnExtraLife: 0
+  canSpawnExtraLife: 1
   extraLifeSpawnChance: 20
   phaseCounter: 1

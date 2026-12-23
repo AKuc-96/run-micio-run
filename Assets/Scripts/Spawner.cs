@@ -190,7 +190,7 @@ public class Spawner : MonoBehaviour
                     spawnedExtraLife.transform.parent = obstacleParent;
                 }  
             
-                isExtraLifeSpawned = true;
+                //isExtraLifeSpawned = true;
             }
         }
     } 
