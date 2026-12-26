@@ -155,6 +155,7 @@ public class Spawner : MonoBehaviour
         if (_currentPhase.IsBossPhase)
         {
             BossSpawn();
+            _obstacleSpeed = config.ObstacleSpeed;
         }
         else
         {
