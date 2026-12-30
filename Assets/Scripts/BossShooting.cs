@@ -5,7 +5,7 @@ public class BossShooting : MonoBehaviour
     [Header("Shooting Settings")]
     [SerializeField] private float fireRate = 3.0f;
     [SerializeField] private Transform firePoint;
-    [SerializeField] private GameObject bulletPrefab;
+    [SerializeField] private GameObject bulletPrefab; 
 
     [Header("Bullet Counter")]
     [Tooltip("Сколько пуль босс может выпустить за фазу/атаку")]
@@ -13,7 +13,8 @@ public class BossShooting : MonoBehaviour
     private float nextFireTime = 0.0f; 
 
     // ссылка на скрипт с передвижением босса
-    private BossMovement bossMovement;
+    private BossMovement bossMovement; 
+
 
     // private bool coordinatesSent = false;
 
@@ -45,7 +46,11 @@ public class BossShooting : MonoBehaviour
         }
         if (bulletPrefab != null && firePoint != null)
         {
-            Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+            GameObject spawnedBullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation); 
+            // if (spawnedBullet.TryGetComponent<Rigidbody2D>(out var obstacleRB))
+            // {
+            //     obstacleRB.linearVelocity = UnityEngine.Vector2.left * spawner.bulletSpeed; 
+            // }
         }
     }
 

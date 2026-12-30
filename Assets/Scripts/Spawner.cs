@@ -17,7 +17,7 @@ public class Spawner : MonoBehaviour
     private bool isExtraLifeSpawned = false;
     [Range(0, 1)] public float obstacleSpawnTimeFactor = 0.1f;
     public float obstacleSpeed = 1f; 
-    public float bossSpeed = 2f;
+    public float bossSpeed = 2f; 
     [Range(0, 1)] public float obstacleSpeedFactor = 0.2f; 
 
 
@@ -38,7 +38,9 @@ public class Spawner : MonoBehaviour
     private UnityEngine.Vector3 stopAt = new(6, -3, 0); 
 
     private float _currentExtraLifeSpawnChance; 
-    private float _phaseTimer;
+    private float _phaseTimer; 
+
+    public float bulletSpeed;
     
     private void OnEnable()
     {
@@ -150,12 +152,11 @@ public class Spawner : MonoBehaviour
         _phaseTimer = 0f;
         isExtraLifeSpawned = false;
         _currentPhase = config;
-        _obstacleSpeed = config.ObstacleSpeed;
+        // _obstacleSpeed = config.ObstacleSpeed;
         _obstacleSpawnTime = config.SpawnInterval; 
         if (_currentPhase.IsBossPhase)
         {
             BossSpawn();
-            _obstacleSpeed = config.ObstacleSpeed;
         }
         else
         {
@@ -171,10 +172,10 @@ public class Spawner : MonoBehaviour
             GameObject spawnedObstacle = Instantiate(obstacleToSpawn, transform.position, Quaternion.identity);
             spawnedObstacle.transform.parent = obstacleParent; 
 
-            if (spawnedObstacle.TryGetComponent<Rigidbody2D>(out var obstacleRB))
-            {
-                obstacleRB.linearVelocity = UnityEngine.Vector2.left * _obstacleSpeed; 
-            }
+            // if (spawnedObstacle.TryGetComponent<Rigidbody2D>(out var obstacleRB))
+            // {
+            //     obstacleRB.linearVelocity = UnityEngine.Vector2.left * _obstacleSpeed; 
+            // }
         }
 
         countSpawn += 1;

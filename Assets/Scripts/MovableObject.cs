@@ -7,6 +7,19 @@ public class MovableObject : MonoBehaviour
     [SerializeField] protected float moveSpeed = 5f;
     [SerializeField] protected float destroyXPosition = -15f; 
     [SerializeField] protected float lifetime = 10f;
+    private PhaseConfig _currentPhase;
+    private float _obstacleSpeed;
+
+    private void OnEnable()
+    {
+        LevelManager.OnPhaseChanged += HandlePhaseChanged;
+    }
+
+    private void OnDisable()
+    {
+        LevelManager.OnPhaseChanged -= HandlePhaseChanged;
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected virtual void Start()
     {
@@ -20,9 +33,17 @@ public class MovableObject : MonoBehaviour
         CheckBounds();
     }
 
+    internal void HandlePhaseChanged(PhaseConfig config)
+    {
+        _obstacleSpeed = config.ObstacleSpeed;
+    }
+
     protected virtual void Move()
     {
-        transform.Translate(Vector3.left * moveSpeed * Time.deltaTime);
+        if (gameObject.TryGetComponent<Rigidbody2D>(out var obstacleRB))
+        {
+            obstacleRB.linearVelocity = UnityEngine.Vector2.left * _obstacleSpeed; 
+        }
     }
 
     protected virtual void CheckBounds()
@@ -31,10 +52,5 @@ public class MovableObject : MonoBehaviour
         {
             Destroy(gameObject);
         }
-    }
-
-    public void SetSpeed(float speed)
-    {
-        moveSpeed = speed;
     }
 }
