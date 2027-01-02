@@ -20,7 +20,7 @@ MonoBehaviour:
   bossPrefab: {fileID: 0}
   isBossPhase: 0
   phaseDuration: 60
-  obstacleSpeed: 8
+  obstacleSpeed: 9
   canSpawnExtraLife: 1
   extraLifeSpawnChance: 20
   phaseCounter: 5
