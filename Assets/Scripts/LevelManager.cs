@@ -12,6 +12,8 @@ public class LevelManager : MonoBehaviour
     private int currentPhaseIndex = 0;
 
     public GamePhase CurrentPhase { get; private set; }
+    public PhaseConfig CurrentPhaseConfig { get; private set; }
+
     public float CurrentPhaseTimeRemaining { get; private set; }
 
     public static event Action<PhaseConfig> OnPhaseChanged; 
@@ -60,7 +62,7 @@ public class LevelManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-
+        levelDuration = 0f;
         SumOfPhaseDurations();
     }
 
@@ -103,11 +105,6 @@ public class LevelManager : MonoBehaviour
     {
         _isPhaseActive = false; 
         _timeAfterStartLevel = 0f; 
-
-        // if (currentPhaseIndex == 6)
-        // {
-        //     gm.Victory();
-        // }
     }
 
     private void SetPhase(int index)
@@ -115,6 +112,7 @@ public class LevelManager : MonoBehaviour
         _timePassed = 0f;
         currentPhaseIndex = index;
         PhaseConfig currentConfig = levelPhases[currentPhaseIndex];
+        CurrentPhaseConfig = currentConfig;
 
         OnPhaseChanged?.Invoke(currentConfig);
 

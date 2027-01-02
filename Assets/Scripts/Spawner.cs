@@ -172,10 +172,10 @@ public class Spawner : MonoBehaviour
             GameObject spawnedObstacle = Instantiate(obstacleToSpawn, transform.position, Quaternion.identity);
             spawnedObstacle.transform.parent = obstacleParent; 
 
-            // if (spawnedObstacle.TryGetComponent<Rigidbody2D>(out var obstacleRB))
-            // {
-            //     obstacleRB.linearVelocity = UnityEngine.Vector2.left * _obstacleSpeed; 
-            // }
+            if (spawnedObstacle.TryGetComponent<Rigidbody2D>(out var obstacleRB))
+            {
+                obstacleRB.linearVelocity = UnityEngine.Vector2.left * _obstacleSpeed; 
+            }
         }
 
         countSpawn += 1;
@@ -191,8 +191,6 @@ public class Spawner : MonoBehaviour
                     GameObject spawnedExtraLife = Instantiate(extraLifePrefab, transform.position, Quaternion.identity);
                     spawnedExtraLife.transform.parent = obstacleParent;
                 }  
-            
-                //isExtraLifeSpawned = true;
             }
         }
     } 

@@ -1,4 +1,5 @@
 using Codice.CM.Client.Differences;
+using log4net.Core;
 using UnityEngine;
 
 public class MovableObject : MonoBehaviour
@@ -7,12 +8,17 @@ public class MovableObject : MonoBehaviour
     [SerializeField] protected float moveSpeed = 5f;
     [SerializeField] protected float destroyXPosition = -15f; 
     [SerializeField] protected float lifetime = 10f;
-    private PhaseConfig _currentPhase;
+    protected PhaseConfig _currentPhase;
     private float _obstacleSpeed;
 
     private void OnEnable()
     {
-        LevelManager.OnPhaseChanged += HandlePhaseChanged;
+        LevelManager.OnPhaseChanged += HandlePhaseChanged; 
+
+        if (LevelManager.Instance != null && LevelManager.Instance.CurrentPhaseConfig != null)
+        {
+            HandlePhaseChanged(LevelManager.Instance.CurrentPhaseConfig);
+        }
     }
 
     private void OnDisable()
@@ -35,7 +41,9 @@ public class MovableObject : MonoBehaviour
 
     internal void HandlePhaseChanged(PhaseConfig config)
     {
+        _currentPhase = config;
         _obstacleSpeed = config.ObstacleSpeed;
+        
     }
 
     protected virtual void Move()
@@ -43,6 +51,11 @@ public class MovableObject : MonoBehaviour
         if (gameObject.TryGetComponent<Rigidbody2D>(out var obstacleRB))
         {
             obstacleRB.linearVelocity = UnityEngine.Vector2.left * _obstacleSpeed; 
+
+            if (gameObject.CompareTag("Extra Life"))
+            {
+                obstacleRB.linearVelocity = UnityEngine.Vector2.left * (_obstacleSpeed + 1); 
+            }
         }
     }
 
